@@ -1,16 +1,18 @@
-# Default ignored files
-/shelf/
-/workspace.xml
-*.class
-out/
-target/
-idea/
-*.iml
-# Editor-based HTTP Client requests
-/httpRequests/
-# Ignored default folder with query files
-/queries/
-# Datasource local storage ignored files
-/dataSources/
-/dataSources.local.xml
+# Ignore everything by default
+*
 
+# But allow directories to be traversed so nested .java files aren't skipped
+!*/
+
+# Allow Java source files
+!*.java
+
+# Allow license file (common variants)
+!LICENSE
+!LICENSE.*
+!LICENCE
+!LICENCE.*
+
+# Allow README file (common variants)
+!README
+!README.*
