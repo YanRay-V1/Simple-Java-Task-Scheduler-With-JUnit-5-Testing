@@ -12,7 +12,7 @@ public class TaskScheduler {
     static HashMap<Integer,Task> tasksHashMap = new HashMap<>();
     static ArrayList<Task> completedTasksList = new ArrayList<>();
     static ArrayList<Task> cancelledTasksList = new ArrayList<>();
-    static Scanner scanTask;
+    Scanner scanTask;
 
     public static void init(Scanner scanner) {
         scanTask = scanner;
