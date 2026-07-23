@@ -25,22 +25,8 @@ public class Task implements Comparable<Task>{
         return id;
     }
 
-    public String getName() {return name;}
-
-    public Priority getPriority() {
-        return priority;
-    }
-
-    public Status getStatus() {
-        return status;
-    }
-
     public void setStatus(Status status) {
         this.status = status;
-    }
-
-    public LocalDateTime getCreationTime() {
-        return creationTime;
     }
 
     public int getEstimatedDuration() {

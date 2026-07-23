@@ -4,11 +4,12 @@ import java.util.InputMismatchException;
 import java.util.NoSuchElementException;
 import java.util.Scanner;
 
+
 public class Main {
     public static void main(String[] args) {
         int choice = 0;
         var scan = new Scanner(System.in);
-        TaskScheduler.init(scan);
+        TaskManager taskManager = new TaskManager();
         while (choice != 8) {
             try{
                 System.out.println("------------------------------------");
@@ -33,26 +34,70 @@ public class Main {
                 }
 
                 switch (choice) {
-                    case 1:
-                        TaskScheduler.addTask();
+                    case 1://add
+                        try {
+                            System.out.print("Enter task name: ");
+                            String taskName = scan.nextLine();
+
+                            System.out.print("Enter priority: ");
+                            Priority taskPriority = Priority.valueOf(scan.nextLine().toUpperCase());
+
+                            System.out.print("Enter estimated duration: ");
+                            int taskEDuration = scan.nextInt();
+                            scan.nextLine();
+                            Task newTask = taskManager.addTask(taskName, taskPriority, taskEDuration);
+                            System.out.println("\nTask created successfully.\nTask ID: " + newTask.getId() + "\n");
+                        }   catch (IllegalArgumentException e) {
+                            System.out.println("Enter a Valid data type.");
+                        }   catch (Exception e) {
+                            e.printStackTrace();
+                        }
                         break;
-                    case 2:
-                        TaskScheduler.viewPendingTasks();
+                    case 2://view pending
+                        var pendingTasksPQ = taskManager.viewPendingTasks();
+                        pendingTasksPQ.forEach(System.out::println);
+                        System.out.println();
                         break;
-                    case 3:
-                        TaskScheduler.completeNextTask();
+                    case 3://complete
+                        try{
+                            Task completedTask = taskManager.completeNextTask();
+                            System.out.println("Task ID: "+ completedTask.getId() + " has been completed.\n");
+                        } catch (NullPointerException e){
+                            throw new NullPointerException("null pointer is here :D");
+                        }
                         break;
-                    case 4:
-                        TaskScheduler.cancelTask();
+                    case 4://cancel
+                        try {
+                            System.out.print("Enter task ID to cancel: ");
+                            int taskIdCancel = scan.nextInt();
+                            scan.nextLine();
+                            Task cancelledTask = taskManager.cancelTask(taskIdCancel);
+                            System.out.println("Task ID: "+ cancelledTask.getId() + " has been cancelled.\n");
+                        } catch(NullPointerException e) {
+                            System.out.println("This Task's ID does not exist.");
+                        } catch(InputMismatchException e) {
+                            System.out.println("Please enter a valid numeric task ID.");
+                        }
                         break;
-                    case 5:
-                        TaskScheduler.searchTask();
+                    case 5://search
+                        try{
+                            System.out.print("Enter task ID to search: ");
+                            int taskIdSearch = scan.nextInt();
+                            scan.nextLine();
+                            Task foundTask = taskManager.searchTask(taskIdSearch);
+                            System.out.print("Task ID: " + foundTask.getId() + ", Details: ");
+                            System.out.print(foundTask);
+                        }catch (NullPointerException e) {
+                            System.out.println("Task not Found");
+                        } catch (InputMismatchException e) {
+                            System.out.println("Please enter a valid numeric task ID.");
+                        }
                         break;
-                    case 6:
-                        TaskScheduler.viewCompletedTasks();
+                    case 6://view completed
+                        taskManager.viewCompletedTasks();
                         break;
-                    case 7:
-                        TaskScheduler.showStatistics();
+                    case 7://view statistics
+                        taskManager.showStatistics();
                         break;
                 }
 
