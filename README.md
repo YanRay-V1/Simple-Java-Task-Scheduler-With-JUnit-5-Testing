@@ -1,4 +1,4 @@
-# Simple-Java-Task-Scheduler
+# Simple-Java-Task-Scheduler-with-JUnit-5-Testing
 a Console-Based Task Scheduler.
 
 # how to use:
