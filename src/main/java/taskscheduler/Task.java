@@ -3,6 +3,7 @@ import java.time.LocalDateTime;
 
 
 public class Task implements Comparable<Task>{
+
     private static int idAssigner = 100;
     private final int id;
     private final String name;
@@ -29,6 +30,10 @@ public class Task implements Comparable<Task>{
         this.status = status;
     }
 
+    public Status getStatus() {
+        return status;
+    }
+
     public int getEstimatedDuration() {
         return estimatedDuration;
     }
@@ -37,13 +42,14 @@ public class Task implements Comparable<Task>{
     public int compareTo(Task comparedTask) {
         int result = Integer.compare(this.priority.ordinal(), comparedTask.priority.ordinal());
         if (result == 0) {
-            result = this.creationTime.compareTo(comparedTask.creationTime);
+            return this.creationTime.compareTo(comparedTask.creationTime);
         }
         return result;
     }
 
     @Override
     public String toString() {
-        return "Task ID: " + this.id + ", Task Name: " + this.name + ", Status: " + this.status + ", Priority: " + this.priority + ". ";
+        return "Task ID: " + this.id + ", Task Name: " + this.name + ", Status: " + this.status
+                + ", Priority: " + this.priority + ". ";
     }
 }

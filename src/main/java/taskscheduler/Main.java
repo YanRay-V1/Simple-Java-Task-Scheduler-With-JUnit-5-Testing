@@ -6,13 +6,13 @@ import java.util.Scanner;
 
 
 public class Main {
-    public static void main(String[] args) {
+     static void main() {
         int choice = 0;
         var scan = new Scanner(System.in);
         TaskManager taskManager = new TaskManager();
         while (choice != 8) {
             try{
-                System.out.println("------------------------------------");
+                System.out.println("\n------------------------------------\n");
                 choice = 0;
                 System.out.println("""
                         1. Add a task
@@ -39,7 +39,7 @@ public class Main {
                             System.out.print("Enter task name: ");
                             String taskName = scan.nextLine();
 
-                            System.out.print("Enter priority: ");
+                            System.out.print("Enter priority(HIGH|MEDIUM|LOW): ");
                             Priority taskPriority = Priority.valueOf(scan.nextLine().toUpperCase());
 
                             System.out.print("Enter estimated duration: ");
@@ -49,12 +49,12 @@ public class Main {
                             System.out.println("\nTask created successfully.\nTask ID: " + newTask.getId() + "\n");
                         }   catch (IllegalArgumentException e) {
                             System.out.println("Enter a Valid data type.");
-                        }   catch (Exception e) {
-                            e.printStackTrace();
                         }
                         break;
                     case 2://view pending
                         var pendingTasksPQ = taskManager.viewPendingTasks();
+                        System.out.println();
+                        System.out.println("Current Pending Tasks: ");
                         pendingTasksPQ.forEach(System.out::println);
                         System.out.println();
                         break;
@@ -88,7 +88,7 @@ public class Main {
                             System.out.print("Task ID: " + foundTask.getId() + ", Details: ");
                             System.out.print(foundTask);
                         }catch (NullPointerException e) {
-                            System.out.println("Task not Found");
+                            System.out.println("Task not Found.");
                         } catch (InputMismatchException e) {
                             System.out.println("Please enter a valid numeric task ID.");
                         }
@@ -100,20 +100,19 @@ public class Main {
                         taskManager.showStatistics();
                         break;
                 }
+//                Thread.sleep(2000);
 
             } catch ( InputMismatchException e) {
                 scan.nextLine();
                 System.out.println("Enter an Integer!");
             }catch ( NoSuchElementException e) {
                 System.out.println(" some issue with the scanner probably.");
-                e.printStackTrace();
                 break;
-            } catch (Exception e) {
-                e.printStackTrace();
-                break;
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
             }
         }
         scan.close();
-
+        System.out.println("Thanks for using the task scheduler!");
     }
 }
