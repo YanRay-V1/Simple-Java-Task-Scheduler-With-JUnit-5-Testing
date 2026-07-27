@@ -1,17 +1,21 @@
 package taskscheduler;
 
+import net.serenitybdd.annotations.Steps;
+import net.serenitybdd.junit5.SerenityJUnit5Extension;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 
 import java.io.*;
-import java.util.InputMismatchException;
+
 
 
 import static org.junit.jupiter.api.Assertions.*;
 
+@ExtendWith(SerenityJUnit5Extension.class)
 class MainTest {
-
+    @Steps()
     private final InputStream originalIn = System.in;
     private final OutputStream originalOut = System.out;
     private ByteArrayOutputStream outContent;
@@ -20,6 +24,7 @@ class MainTest {
     void setUp(){
         outContent = new ByteArrayOutputStream();
         System.setOut(new PrintStream(outContent));
+        Task.resetIdAssigner();
     }
 
     @AfterEach

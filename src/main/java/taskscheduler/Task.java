@@ -52,4 +52,8 @@ public class Task implements Comparable<Task>{
         return "Task ID: " + this.id + ", Task Name: " + this.name + ", Status: " + this.status
                 + ", Priority: " + this.priority + ". ";
     }
+
+    static void resetIdAssigner() {
+        idAssigner = 100;
+    }
 }
