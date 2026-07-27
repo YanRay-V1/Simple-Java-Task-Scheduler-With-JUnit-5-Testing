@@ -24,8 +24,8 @@ class MainTest {
 
     @AfterEach
     void tearDown(){
-        System.setIn(null);
-        System.setOut(null);
+        System.setIn(originalIn);
+        System.setOut((PrintStream) originalOut);
     }
 
     @Test
